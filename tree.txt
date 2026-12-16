@@ -1,7 +1,10 @@
 .
 ├── __pycache__
-│   └── streamlit_app.cpython-311.pyc
-├── all_f1_kdd_notebooks_01_to_06.zip
+│   ├── streamlit_app.cpython-311.pyc
+│   └── web_scrap.cpython-314.pyc
+├── architecture
+│   ├── F-1_NLP-LLM.png
+│   └── F1-DRRAEF.png
 ├── data
 │   ├── chroma_db
 │   │   ├── 4e74c0eb-8418-4637-937b-a6ea698d5bc6
@@ -19,99 +22,195 @@
 │   │   └── chroma.sqlite3
 │   ├── chroma_db.bak_20261206_075919
 │   │   └── chroma.sqlite3
-│   ├── gold
-│   │   ├── dim_constructors
-│   │   │   └── dim_constructors.parquet
-│   │   ├── dim_drivers
-│   │   │   └── dim_drivers.parquet
-│   │   ├── dim_races
-│   │   │   └── dim_races.parquet
-│   │   ├── fact_session_results
-│   │   │   └── fact_session_results.parquet
-│   │   └── ref_nationality_region
-│   │       └── ref_nationality_region.parquet
-│   └── nlp_corpus
-│       ├── eval_prompts.jsonl
-│       ├── race_reports
-│       │   └── 2024_2026_race_summaries.jsonl
-│       └── regulations
-│           ├── sporting_technical_notes.md
-│           └── steward_incident_patterns.md
-├── f1_graph.graphml
-├── F1-LLM-RAG-plan.pages
-├── nlp_rag
-│   ├── __init__.py
-│   ├── __pycache__
-│   │   ├── __init__.cpython-311.pyc
-│   │   ├── __init__.cpython-313.pyc
-│   │   ├── classical_nlp.cpython-311.pyc
-│   │   ├── classical_nlp.cpython-313.pyc
-│   │   ├── config.cpython-311.pyc
-│   │   ├── config.cpython-313.pyc
-│   │   ├── evaluate_pipeline.cpython-311.pyc
-│   │   ├── evaluate_pipeline.cpython-313.pyc
-│   │   ├── graph_orchestrator.cpython-311.pyc
-│   │   ├── graph_orchestrator.cpython-313.pyc
-│   │   ├── reranker_grader.cpython-311.pyc
-│   │   └── reranker_grader.cpython-313.pyc
-│   ├── classical_nlp.py
-│   ├── config.py
-│   ├── evaluate_pipeline.py
-│   ├── graph_orchestrator.py
-│   ├── ml_engine
-│   │   ├── __init__.py
-│   │   ├── __pycache__
-│   │   │   ├── __init__.cpython-311.pyc
-│   │   │   ├── __init__.cpython-313.pyc
-│   │   │   ├── parallel_ml_runner.cpython-311.pyc
-│   │   │   └── parallel_ml_runner.cpython-313.pyc
-│   │   └── parallel_ml_runner.py
-│   ├── reranker_grader.py
-│   └── stores
-│       ├── __init__.py
-│       ├── __pycache__
-│       │   ├── __init__.cpython-311.pyc
-│       │   ├── __init__.cpython-313.pyc
-│       │   ├── chroma_vector_store.cpython-311.pyc
-│       │   ├── chroma_vector_store.cpython-313.pyc
-│       │   ├── duckdb_sql_store.cpython-311.pyc
-│       │   ├── duckdb_sql_store.cpython-313.pyc
-│       │   ├── neo4j_graph_store.cpython-311.pyc
-│       │   └── neo4j_graph_store.cpython-313.pyc
-│       ├── chroma_vector_store.py
-│       ├── duckdb_sql_store.py
-│       └── neo4j_graph_store.py
-├── notebooks
-│   └── 07-nlp-hybrid-rag
-│       ├── 01_hybrid_classical_modern_rag_eval.ipynb
-│       ├── 02_sec1_input_classical_orchestration.ipynb
-│       ├── 03_sec2_hybrid_multi_store_retrieval.ipynb
-│       ├── 04_sec3_parallel_ml_engine.ipynb
-│       ├── 05_sec4_compression_reranker_grader.ipynb
-│       └── 06_sec5_synthesis_and_benchmarks.ipynb
-├── planning
-│   ├── Agentic-RAG_Multi-Agentic_RAG_Illustrated_Student_Notes-v2.pdf
-│   ├── Cross-Platform Laptop Setup Reference — F1 Hybrid Multi-Agent RAG.pdf
-│   ├── issue_fixes
-│   │   └── f1_hybrid_rag_issues_encountered_resolutions.md
-│   ├── NLP Final Group Project Proposal — F1 Hybrid Agentic RAG & Multi-Model Analytics.pdf
-│   ├── NLP_Illustrated_Student_Notes_v2.pdf
-│   ├── Unified Multi-Agentic Multi-Graph + Hybrid Multi-Store + Multi-Model Architecture.png
-│   ├── Unified Multi-Agentic Multi-Graph + Hybrid Multi-Store + Multi-Model F1 Architecture Reference.pdf
-│   ├── Unified Multi-Agentic Multi-Graph + Hybrid Multi-Store + Multi-Model Version2 Architecture.png
-│   ├── Unified_AgenticRAG_Plan.pages
-│   ├── Unified_F1_Architecture_Illustrated_KT_Reference.pdf
-│   └── Unified_F1_Architecture_KT_Guide_Component_Level.pdf
-├── README.md
-├── scripts
-│   ├── logs
-│   │   └── nlp_rag
-│   │       ├── hybrid_rag_20261205_075350.log
-│   │       ├── hybrid_rag_20261205_075537.log
-│   │       ├── hybrid_rag_20261206_074814.log
-│   │       └── hybrid_rag_20261206_082137.log
-│   └── run_hybrid_rag.sh
-├── streamlit_app.py
-└── tree.txt
+│   └── f1_docs
+│       ├── Historical_F1_Summary
+│       │   ├── 1950_Formula_One_season.txt
+│       │   ├── 1951_Formula_One_season.txt
+│       │   ├── 1952_Formula_One_season.txt
+│       │   ├── 1953_Formula_One_season.txt
+│       │   ├── 1954_Formula_One_season.txt
+│       │   ├── 1955_Formula_One_season.txt
+│       │   ├── 1956_Formula_One_season.txt
+│       │   ├── 1957_Formula_One_season.txt
+│       │   ├── 1958_Formula_One_season.txt
+│       │   ├── 1959_Formula_One_season.txt
+│       │   ├── 1960_Formula_One_season.txt
+│       │   ├── 1961_Formula_One_season.txt
+│       │   ├── 1962_Formula_One_season.txt
+│       │   ├── 1963_Formula_One_season.txt
+│       │   ├── 1964_Formula_One_season.txt
+│       │   ├── 1965_Formula_One_season.txt
+│       │   ├── 1966_Formula_One_season.txt
+│       │   ├── 1967_Formula_One_season.txt
+│       │   ├── 1968_Formula_One_season.txt
+│       │   ├── 1969_Formula_One_season.txt
+│       │   ├── 1970_Formula_One_season.txt
+│       │   ├── 1971_Formula_One_season.txt
+│       │   ├── 1972_Formula_One_season.txt
+│       │   ├── 1973_Formula_One_season.txt
+│       │   ├── 1974_Formula_One_season.txt
+│       │   ├── 1975_Formula_One_season.txt
+│       │   ├── 1976_Formula_One_season.txt
+│       │   ├── 1977_Formula_One_season.txt
+│       │   ├── 1978_Formula_One_season.txt
+│       │   ├── 1979_Formula_One_season.txt
+│       │   ├── 1980_Formula_One_season.txt
+│       │   ├── 1981_Formula_One_World_Championship.txt
+│       │   ├── 1982_Formula_One_World_Championship.txt
+│       │   ├── 1983_Formula_One_World_Championship.txt
+│       │   ├── 1984_Formula_One_World_Championship.txt
+│       │   ├── 1985_Formula_One_World_Championship.txt
+│       │   ├── 1986_Formula_One_World_Championship.txt
+│       │   ├── 1987_Formula_One_World_Championship.txt
+│       │   ├── 1988_Formula_One_World_Championship.txt
+│       │   ├── 1989_Formula_One_World_Championship.txt
+│       │   ├── 1990_Formula_One_World_Championship.txt
+│       │   ├── 1991_Formula_One_World_Championship.txt
+│       │   ├── 1992_Formula_One_World_Championship.txt
+│       │   ├── 1993_Formula_One_World_Championship.txt
+│       │   ├── 1994_Formula_One_season.txt
+│       │   ├── 1994_Formula_One_World_Championship.txt
+│       │   ├── 1995_Formula_One_World_Championship.txt
+│       │   ├── 1996_Formula_One_World_Championship.txt
+│       │   ├── 1997_Formula_One_World_Championship.txt
+│       │   ├── 1998_Formula_One_World_Championship.txt
+│       │   ├── 1999_Formula_One_World_Championship.txt
+│       │   ├── 2000_Formula_One_season.txt
+│       │   ├── 2000_Formula_One_World_Championship.txt
+│       │   ├── 2001_Formula_One_World_Championship.txt
+│       │   ├── 2002_Formula_One_World_Championship.txt
+│       │   ├── 2003_Formula_One_World_Championship.txt
+│       │   ├── 2004_Formula_One_season.txt
+│       │   ├── 2004_Formula_One_World_Championship.txt
+│       │   ├── 2005_Formula_One_World_Championship.txt
+│       │   ├── 2006_Formula_One_World_Championship.txt
+│       │   ├── 2007_Formula_One_season.txt
+│       │   ├── 2007_Formula_One_World_Championship.txt
+│       │   ├── 2008_Formula_One_season.txt
+│       │   ├── 2008_Formula_One_World_Championship.txt
+│       │   ├── 2009_Formula_One_World_Championship.txt
+│       │   ├── 2010_Formula_One_season.txt
+│       │   ├── 2010_Formula_One_World_Championship.txt
+│       │   ├── 2011_Formula_One_season.txt
+│       │   ├── 2011_Formula_One_World_Championship.txt
+│       │   ├── 2012_Formula_One_season.txt
+│       │   ├── 2012_Formula_One_World_Championship.txt
+│       │   ├── 2013_Formula_One_season.txt
+│       │   ├── 2013_Formula_One_World_Championship.txt
+│       │   ├── 2014_Formula_One_World_Championship.txt
+│       │   ├── 2015_Formula_One_season.txt
+│       │   ├── 2015_Formula_One_World_Championship.txt
+│       │   ├── 2016_Formula_One_season.txt
+│       │   ├── 2016_Formula_One_World_Championship.txt
+│       │   ├── 2017_Formula_One_season.txt
+│       │   ├── 2017_Formula_One_World_Championship.txt
+│       │   ├── 2018_Formula_One_season.txt
+│       │   ├── 2018_Formula_One_World_Championship.txt
+│       │   ├── 2019_Formula_One_season.txt
+│       │   ├── 2019_Formula_One_World_Championship.txt
+│       │   ├── 2020_Formula_One_season.txt
+│       │   ├── 2020_Formula_One_World_Championship.txt
+│       │   ├── 2021_Formula_One_World_Championship.txt
+│       │   ├── 2022_Formula_One_season.txt
+│       │   ├── 2022_Formula_One_World_Championship.txt
+│       │   ├── 2023_Formula_One_World_Championship.txt
+│       │   ├── 2024_Formula_One_World_Championship.txt
+│       │   ├── 2025_Formula_One_World_Championship.txt
+│       │   ├── 2026_Formula_One_World_Championship.txt
+│       │   ├── 2027_Formula_One_World_Championship.txt
+│       │   └── List_of_Formula_One_seasons.txt
+│       ├── Race_Report
+│       │   ├── 70th_Anniversary_Grand_Prix.txt
+│       │   ├── Abu_Dhabi_Grand_Prix.txt
+│       │   ├── African_Grand_Prix.txt
+│       │   ├── Australian_Grand_Prix.txt
+│       │   ├── Austrian_Grand_Prix.txt
+│       │   ├── Bahrain_Grand_Prix.txt
+│       │   ├── Belgian_Grand_Prix.txt
+│       │   ├── Brazilian_Grand_Prix.txt
+│       │   ├── British_Grand_Prix.txt
+│       │   ├── Canadian_Grand_Prix.txt
+│       │   ├── Chinese_Grand_Prix.txt
+│       │   ├── Dutch_Grand_Prix.txt
+│       │   ├── Eifel_Grand_Prix.txt
+│       │   ├── Emilia_Romagna_Grand_Prix.txt
+│       │   ├── French_Grand_Prix.txt
+│       │   ├── German_Grand_Prix.txt
+│       │   ├── Hungarian_Grand_Prix.txt
+│       │   ├── Indianapolis_500.txt
+│       │   ├── Italian_Grand_Prix.txt
+│       │   ├── Japanese_Grand_Prix.txt
+│       │   ├── Las_Vegas_Grand_Prix.txt
+│       │   ├── List_of_Formula_One_Grands_Prix.txt
+│       │   ├── Malaysian_Grand_Prix.txt
+│       │   ├── Mexican_Grand_Prix.txt
+│       │   ├── Miami_Grand_Prix.txt
+│       │   ├── Monaco_Grand_Prix.txt
+│       │   ├── Pescara_Grand_Prix.txt
+│       │   ├── Portuguese_Grand_Prix.txt
+│       │   ├── Qatar_Grand_Prix.txt
+│       │   ├── Sakhir_Grand_Prix.txt
+│       │   ├── San_Marino_Grand_Prix.txt
+│       │   ├── Saudi_Arabian_Grand_Prix.txt
+│       │   ├── Singapore_Grand_Prix.txt
+│       │   ├── Spanish_Grand_Prix.txt
+│       │   ├── Turkish_Grand_Prix.txt
+│       │   ├── Tuscan_Grand_Prix.txt
+│       │   └── United_States_Grand_Prix.txt
+│       └── Technical_&_Sporting_Regulation
+│           ├── 107__rule.txt
+│           ├── Bargeboard__aerodynamics_.txt
+│           ├── Concorde_Agreement.txt
+│           ├── Desmodromic_valve.txt
+│           ├── DHL_Fastest_Lap_Award.txt
+│           ├── DHL_Fastest_Pit_Stop_Award.txt
+│           ├── Drag_reduction_system.txt
+│           ├── Fédération_Internationale_de_l_Automobile.txt
+│           ├── FIA_Hall_of_Fame.txt
+│           ├── FIA_Masters_Historic_Formula_One_Championship.txt
+│           ├── FIA_Super_Licence.txt
+│           ├── FISA_FOCA_war.txt
+│           ├── Formula_One_car.txt
+│           ├── Formula_One_engines.txt
+│           ├── Formula_One_Group.txt
+│           ├── Formula_One_Management.txt
+│           ├── Formula_One_Paddock_Club.txt
+│           ├── Formula_One_points_scoring_system.txt
+│           ├── Formula_One_practice.txt
+│           ├── Formula_One_qualifying.txt
+│           ├── Formula_One_race_weekend.txt
+│           ├── Formula_One_race.txt
+│           ├── Formula_One_sponsorship_liveries.txt
+│           ├── Formula_One_sprint.txt
+│           ├── Formula_One_Teams_Association.txt
+│           ├── Formula_One_tyres.txt
+│           ├── Formula_One_World_Champion.txt
+│           ├── Formula_One_World_Drivers__Champions.txt
+│           ├── Formula_One.txt
+│           ├── Four-wheel_drive_in_Formula_One.txt
+│           ├── Glossary_of_Formula_One_terms.txt
+│           ├── Grand_Prix_Ball.txt
+│           ├── Grand_Prix_Drivers__Association.txt
+│           ├── Grand_Prix_Manufacturers_Association.txt
+│           ├── Ground_effect_in_Formula_One.txt
+│           ├── History_of_Formula_One_regulations.txt
+│           ├── McLaren.txt
+│           ├── Mercedes-Benz_in_Formula_One.txt
+│           ├── Parc_fermé.txt
+│           ├── Pit_stop.txt
+│           ├── Racing_flags.txt
+│           ├── Red_Bull_Racing.txt
+│           ├── Safety_car__motorsport_.txt
+│           ├── Scuderia_Ferrari.txt
+│           └── Slipstream.txt
+├── data.zip
+├── F1_Intelligence_NLP_Project_v02.ipynb
+├── F1_Intelligence_NLP_Project_v03.ipynb
+├── F1_Intelligence_NLP_Project.ipynb
+├── F1_NLP_DRRAE_ML_Student_Notebook_v02.ipynb
+├── F1_NLP_DRRAE_ML_Student_Notebook_v03.ipynb
+├── F1_NLP_DRRAE_ML_Student_Notebook.ipynb
+├── tree.txt
+└── web_scrap.py
 
-30 directories, 85 files
+13 directories, 201 files
